@@ -38,7 +38,7 @@ namespace Sports_Equipment_Borrowing_Management_System
 
      
 
-
+            
         private void button5_Click_1(object sender, EventArgs e)
         {
             Borrowing_History borrowing_History = new Borrowing_History();
@@ -700,88 +700,8 @@ namespace Sports_Equipment_Borrowing_Management_System
             }
         }
 
-        private void btnConnectionGsm_Click(object sender, EventArgs e)
-        {
-            try
-            {
-                if (gsmPort != null && gsmPort.IsOpen)
-                {
-                    MessageBox.Show("GSM is already connected!");
-                    return;
-                }
-
-                gsmPort?.Dispose();
-
-                gsmPort = new SerialPort("COM6", 9600)
-                {
-                    DataBits = 8,
-                    Parity = Parity.None,
-                    StopBits = StopBits.One,
-                    Handshake = Handshake.None,
-                    ReadTimeout = 3000,
-                    WriteTimeout = 3000
-                };
-
-                gsmPort.Open();
-
-                lblGSMStatus.Text = "Connected";
-
-                MessageBox.Show("GSM connected successfully!");
-            }
-            catch (Exception ex)
-            {
-                lblGSMStatus.Text = "Disconnected";
-
-                MessageBox.Show("GSM Connection Error:\n" + ex.Message);
-            }
-        }
-
-        private void btnTestGsm_Click(object sender, EventArgs e)
-        {
-            try
-            {
-                if (gsmPort == null || !gsmPort.IsOpen)
-                {
-                    MessageBox.Show("Please connect the GSM module first.");
-                    return;
-                }
-
-                gsmPort.DiscardInBuffer();
-                gsmPort.WriteLine("AT");
-
-                Thread.Sleep(1000);
-
-                string response = gsmPort.ReadExisting();
-
-                MessageBox.Show("GSM Response: " + response);
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("GSM Test Error: " + ex.Message);
-            }
-        }
-
-        private void btnDisconnectGSM_Click(object sender, EventArgs e)
-        {
-            try
-            {
-                if (gsmPort != null && gsmPort.IsOpen)
-                {
-                    gsmPort.Close();
-                    gsmPort.Dispose();
-                    gsmPort = null;
-                }
-
-                lblGSMStatus.Text = "Disconnected";
-
-                MessageBox.Show("GSM disconnected!");
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show(ex.Message);
-            }
-        }
     }
+
 }
 
 

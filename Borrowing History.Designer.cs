@@ -346,7 +346,7 @@
             btnRefresh.FlatAppearance.BorderSize = 0;
             btnRefresh.FlatStyle = FlatStyle.Flat;
             btnRefresh.Font = new Font("Segoe UI Semibold", 10.2F, FontStyle.Bold);
-            btnRefresh.Location = new Point(807, 73);
+            btnRefresh.Location = new Point(310, 72);
             btnRefresh.Name = "btnRefresh";
             btnRefresh.Size = new Size(105, 36);
             btnRefresh.TabIndex = 5;
@@ -360,7 +360,7 @@
             btnSearch.FlatAppearance.BorderSize = 0;
             btnSearch.FlatStyle = FlatStyle.Flat;
             btnSearch.Font = new Font("Segoe UI Semibold", 10.2F, FontStyle.Bold);
-            btnSearch.Location = new Point(696, 73);
+            btnSearch.Location = new Point(310, 16);
             btnSearch.Name = "btnSearch";
             btnSearch.Size = new Size(105, 36);
             btnSearch.TabIndex = 0;

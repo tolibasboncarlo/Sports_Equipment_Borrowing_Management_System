@@ -29,7 +29,6 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Reports));
-            btnLogout = new Button();
             panel12 = new Panel();
             label3 = new Label();
             btnReports = new Button();
@@ -42,9 +41,7 @@
             btnEquipments = new Button();
             btnBorrowers = new Button();
             btnDashboard = new Button();
-            panel4 = new Panel();
             panel3 = new Panel();
-            lblGSMStatus = new Label();
             panel1 = new Panel();
             btnGenerate = new Button();
             dgvReports = new DataGridView();
@@ -62,9 +59,6 @@
             label7 = new Label();
             panel2 = new Panel();
             panel15 = new Panel();
-            btnDisconnectGSM = new Button();
-            btnTestGsm = new Button();
-            btnConnectionGsm = new Button();
             label11 = new Label();
             label10 = new Label();
             label9 = new Label();
@@ -80,7 +74,8 @@
             panel8 = new Panel();
             panel6 = new Panel();
             panel9 = new Panel();
-            panel4.SuspendLayout();
+            btnLogout = new Button();
+            panel4 = new Panel();
             panel3.SuspendLayout();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvReports).BeginInit();
@@ -90,25 +85,8 @@
             panel14.SuspendLayout();
             panel2.SuspendLayout();
             panel15.SuspendLayout();
+            panel4.SuspendLayout();
             SuspendLayout();
-            // 
-            // btnLogout
-            // 
-            btnLogout.BackColor = Color.FromArgb(11, 18, 32);
-            btnLogout.FlatAppearance.BorderColor = Color.FromArgb(11, 18, 32);
-            btnLogout.FlatAppearance.BorderSize = 0;
-            btnLogout.FlatAppearance.MouseOverBackColor = Color.FromArgb(120, 177, 238);
-            btnLogout.FlatStyle = FlatStyle.Flat;
-            btnLogout.Font = new Font("Segoe UI Semibold", 13.8F, FontStyle.Bold);
-            btnLogout.ForeColor = Color.FromArgb(196, 211, 221);
-            btnLogout.ImageAlign = ContentAlignment.MiddleLeft;
-            btnLogout.Location = new Point(3, 72);
-            btnLogout.Name = "btnLogout";
-            btnLogout.Size = new Size(258, 49);
-            btnLogout.TabIndex = 8;
-            btnLogout.Text = "Log Out";
-            btnLogout.UseVisualStyleBackColor = false;
-            btnLogout.Click += button9_Click;
             // 
             // panel12
             // 
@@ -284,37 +262,15 @@
             btnDashboard.UseVisualStyleBackColor = false;
             btnDashboard.Click += button1_Click_1;
             // 
-            // panel4
-            // 
-            panel4.BackColor = Color.FromArgb(11, 18, 32);
-            panel4.Controls.Add(btnLogout);
-            panel4.Location = new Point(3, 666);
-            panel4.Name = "panel4";
-            panel4.Size = new Size(254, 148);
-            panel4.TabIndex = 3;
-            // 
             // panel3
             // 
             panel3.BackColor = Color.FromArgb(0, 58, 117);
-            panel3.Controls.Add(lblGSMStatus);
             panel3.Controls.Add(label1);
             panel3.Controls.Add(panel13);
             panel3.Location = new Point(262, -5);
             panel3.Name = "panel3";
             panel3.Size = new Size(998, 122);
             panel3.TabIndex = 6;
-            // 
-            // lblGSMStatus
-            // 
-            lblGSMStatus.AutoSize = true;
-            lblGSMStatus.Font = new Font("Segoe UI Semibold", 10.8F, FontStyle.Bold | FontStyle.Italic, GraphicsUnit.Point, 0);
-            lblGSMStatus.ForeColor = Color.FromArgb(0, 0, 64);
-            lblGSMStatus.Location = new Point(410, 26);
-            lblGSMStatus.Name = "lblGSMStatus";
-            lblGSMStatus.Size = new Size(32, 25);
-            lblGSMStatus.TabIndex = 15;
-            lblGSMStatus.Text = "To";
-            lblGSMStatus.Visible = false;
             // 
             // panel1
             // 
@@ -515,9 +471,6 @@
             // 
             // panel15
             // 
-            panel15.Controls.Add(btnDisconnectGSM);
-            panel15.Controls.Add(btnTestGsm);
-            panel15.Controls.Add(btnConnectionGsm);
             panel15.Controls.Add(label11);
             panel15.Controls.Add(label10);
             panel15.Controls.Add(label9);
@@ -534,51 +487,6 @@
             panel15.Name = "panel15";
             panel15.Size = new Size(945, 134);
             panel15.TabIndex = 14;
-            // 
-            // btnDisconnectGSM
-            // 
-            btnDisconnectGSM.BackColor = Color.FromArgb(47, 111, 208);
-            btnDisconnectGSM.FlatAppearance.BorderSize = 0;
-            btnDisconnectGSM.FlatStyle = FlatStyle.Flat;
-            btnDisconnectGSM.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold);
-            btnDisconnectGSM.Location = new Point(277, 85);
-            btnDisconnectGSM.Name = "btnDisconnectGSM";
-            btnDisconnectGSM.Size = new Size(88, 39);
-            btnDisconnectGSM.TabIndex = 15;
-            btnDisconnectGSM.Text = "Print";
-            btnDisconnectGSM.UseVisualStyleBackColor = false;
-            btnDisconnectGSM.Visible = false;
-            btnDisconnectGSM.Click += btnDisconnectGSM_Click;
-            // 
-            // btnTestGsm
-            // 
-            btnTestGsm.BackColor = Color.FromArgb(47, 111, 208);
-            btnTestGsm.FlatAppearance.BorderSize = 0;
-            btnTestGsm.FlatStyle = FlatStyle.Flat;
-            btnTestGsm.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold);
-            btnTestGsm.Location = new Point(476, 85);
-            btnTestGsm.Name = "btnTestGsm";
-            btnTestGsm.Size = new Size(88, 39);
-            btnTestGsm.TabIndex = 14;
-            btnTestGsm.Text = "Print";
-            btnTestGsm.UseVisualStyleBackColor = false;
-            btnTestGsm.Visible = false;
-            btnTestGsm.Click += btnTestGsm_Click;
-            // 
-            // btnConnectionGsm
-            // 
-            btnConnectionGsm.BackColor = Color.FromArgb(47, 111, 208);
-            btnConnectionGsm.FlatAppearance.BorderSize = 0;
-            btnConnectionGsm.FlatStyle = FlatStyle.Flat;
-            btnConnectionGsm.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold);
-            btnConnectionGsm.Location = new Point(370, 85);
-            btnConnectionGsm.Name = "btnConnectionGsm";
-            btnConnectionGsm.Size = new Size(88, 39);
-            btnConnectionGsm.TabIndex = 13;
-            btnConnectionGsm.Text = "ConnectGSM";
-            btnConnectionGsm.UseVisualStyleBackColor = false;
-            btnConnectionGsm.Visible = false;
-            btnConnectionGsm.Click += btnConnectionGsm_Click;
             // 
             // label11
             // 
@@ -729,6 +637,33 @@
             panel9.Size = new Size(11, 111);
             panel9.TabIndex = 12;
             // 
+            // btnLogout
+            // 
+            btnLogout.BackColor = Color.FromArgb(11, 18, 32);
+            btnLogout.FlatAppearance.BorderColor = Color.FromArgb(11, 18, 32);
+            btnLogout.FlatAppearance.BorderSize = 0;
+            btnLogout.FlatAppearance.MouseOverBackColor = Color.FromArgb(120, 177, 238);
+            btnLogout.FlatStyle = FlatStyle.Flat;
+            btnLogout.Font = new Font("Segoe UI Semibold", 13.8F, FontStyle.Bold);
+            btnLogout.ForeColor = Color.FromArgb(196, 211, 221);
+            btnLogout.ImageAlign = ContentAlignment.MiddleLeft;
+            btnLogout.Location = new Point(3, 72);
+            btnLogout.Name = "btnLogout";
+            btnLogout.Size = new Size(258, 49);
+            btnLogout.TabIndex = 8;
+            btnLogout.Text = "Log Out";
+            btnLogout.UseVisualStyleBackColor = false;
+            btnLogout.Click += button9_Click;
+            // 
+            // panel4
+            // 
+            panel4.BackColor = Color.FromArgb(11, 18, 32);
+            panel4.Controls.Add(btnLogout);
+            panel4.Location = new Point(3, 666);
+            panel4.Name = "panel4";
+            panel4.Size = new Size(254, 148);
+            panel4.TabIndex = 3;
+            // 
             // Reports
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -742,7 +677,6 @@
             StartPosition = FormStartPosition.CenterScreen;
             Text = " ";
             Load += Reports_Load;
-            panel4.ResumeLayout(false);
             panel3.ResumeLayout(false);
             panel3.PerformLayout();
             panel1.ResumeLayout(false);
@@ -759,12 +693,11 @@
             panel2.ResumeLayout(false);
             panel15.ResumeLayout(false);
             panel15.PerformLayout();
+            panel4.ResumeLayout(false);
             ResumeLayout(false);
         }
 
         #endregion
-
-        private Button btnLogout;
         private Panel panel12;
         private Label label3;
         private Button btnReports;
@@ -777,7 +710,6 @@
         private Button btnEquipments;
         private Button btnBorrowers;
         private Button btnDashboard;
-        private Panel panel4;
         private Panel panel3;
         private Panel panel1;
         private Button btnGenerate;
@@ -811,9 +743,7 @@
         private Label lblReturned;
         private Label lblStillBorrowed;
         private Label lblOverdue;
-        private Button btnTestGsm;
-        private Button btnConnectionGsm;
-        private Label lblGSMStatus;
-        private Button btnDisconnectGSM;
+        private Panel panel4;
+        private Button btnLogout;
     }
 }

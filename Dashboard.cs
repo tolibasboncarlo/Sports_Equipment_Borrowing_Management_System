@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.IO.Ports;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -20,7 +21,8 @@ namespace Sports_Equipment_Borrowing_Management_System
             InitializeComponent();
         }
 
-
+        private SerialPort gsmPort;
+        private bool isCheckingOverdueSMS = false;
         private void LoadDashboardCounts()
         {
             using (MySqlConnection conn = Connect_Database.GetConnection())
@@ -71,6 +73,7 @@ namespace Sports_Equipment_Borrowing_Management_System
         {
             LoadRecentBorrowings();
             LoadDashboardCounts();
+
             
 
         }

@@ -532,6 +532,7 @@
             txtContactNo.Name = "txtContactNo";
             txtContactNo.Size = new Size(274, 34);
             txtContactNo.TabIndex = 7;
+            txtContactNo.TextChanged += txtContactNo_TextChanged;
             txtContactNo.KeyPress += txtContactNo_KeyPress;
             // 
             // label7

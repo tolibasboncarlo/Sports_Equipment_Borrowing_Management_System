@@ -458,6 +458,11 @@ namespace Sports_Equipment_Borrowing_Management_System
         {
 
         }
+
+        private void txtContactNo_TextChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }
 

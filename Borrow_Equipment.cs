@@ -1,4 +1,6 @@
 ﻿using MySql.Data.MySqlClient;
+using OpenCvSharp;
+using OpenCvSharp.Extensions;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -6,22 +8,12 @@ using System.Data;
 using System.Drawing;
 using System.Linq;
 using System.Text;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using OpenCvSharp;
 using ZXing;
 using ZXing.Common;
-using System.Threading;
-
-using System;
-using System.Drawing;
-using System.Windows.Forms;
-using System.Threading;
-using System.Threading.Tasks;
-using OpenCvSharp.Extensions;
 using ZXing.Windows.Compatibility;
-
-
 
 namespace Sports_Equipment_Borrowing_Management_System
 {
@@ -36,9 +28,7 @@ namespace Sports_Equipment_Borrowing_Management_System
         private VideoCapture camera;
         private CancellationTokenSource cameraCancellation;
         private bool isScanning = false;
-
-
-
+        private readonly GSM_Code _gsmCode = new GSM_Code("COM6", 9600);
 
         private async void btnScanQR_Click(object sender, EventArgs e)
         {
@@ -77,8 +67,8 @@ namespace Sports_Equipment_Borrowing_Management_System
                                 TryHarder = true,
                                 PossibleFormats = new[]
                                 {
-                            BarcodeFormat.QR_CODE
-                        }
+                                    BarcodeFormat.QR_CODE
+                                }
                             }
                         };
 
@@ -105,6 +95,7 @@ namespace Sports_Equipment_Borrowing_Management_System
                             }
 
                             bitmap.Dispose();
+
                             // QR code detected
                             if (result != null && !string.IsNullOrWhiteSpace(result.Text))
                             {
@@ -143,8 +134,6 @@ namespace Sports_Equipment_Borrowing_Management_System
             }
         }
 
-
-
         private void Borrow_Equipment_Load(object sender, EventArgs e)
         {
             txtStudentId.PlaceholderText = "Enter Student Id";
@@ -154,7 +143,6 @@ namespace Sports_Equipment_Borrowing_Management_System
             LoadBorrowingRecords();
 
             btnBack.Location = new System.Drawing.Point(206, 578);
-
         }
 
         private void SelectScannedEquipment(string equipmentID)
@@ -200,7 +188,6 @@ namespace Sports_Equipment_Borrowing_Management_System
             }
         }
 
-
         private void LoadEquipment()
         {
             string query = "SELECT equipment_id, Equipment_Name " +
@@ -208,8 +195,6 @@ namespace Sports_Equipment_Borrowing_Management_System
 
             using (MySqlConnection conn = Connect_Database.GetConnection())
             {
-                //conn.Open();
-
                 using (MySqlCommand cmd = new MySqlCommand(query, conn))
                 {
                     using (MySqlDataAdapter adapter = new MySqlDataAdapter(cmd))
@@ -225,10 +210,6 @@ namespace Sports_Equipment_Borrowing_Management_System
                 }
             }
         }
-
-
-
-
 
         private void button1_Click_1(object sender, EventArgs e)
         {
@@ -270,31 +251,23 @@ namespace Sports_Equipment_Borrowing_Management_System
             Reports reports = new Reports();
             reports.Show();
             this.Hide();
-
         }
 
         private void button9_Click(object sender, EventArgs e)
         {
             DialogResult result = MessageBox.Show("Do you want to Log out",
-             "Confirm",
-         MessageBoxButtons.YesNo
-         );
+                "Confirm",
+                MessageBoxButtons.YesNo);
+
             if (result == DialogResult.Yes)
             {
                 MessageBox.Show("Log out Successfully");
                 Bridge.OpenForm(this, new Login());
             }
-            else
-            {
-                return;
-            }
         }
 
         private void button1_Click_2(object sender, EventArgs e)
         {
-
-
-
             // 1. Validate inputs
             string studentID = txtStudentId.Text.Trim();
 
@@ -333,11 +306,10 @@ namespace Sports_Equipment_Borrowing_Management_System
             // 2. Get selected equipment ID
             int equipmentID = Convert.ToInt32(cmbEquipment.SelectedValue);
 
-            string connectionQuery = "";
-
             using (MySqlConnection conn = Connect_Database.GetConnection())
             {
                 MySqlTransaction transaction = null;
+                bool isCommitted = false;
 
                 try
                 {
@@ -348,22 +320,30 @@ namespace Sports_Equipment_Borrowing_Management_System
 
                     // 3. Get Borrower ID using Student ID
                     string borrowerQuery =
-                        "SELECT Borrower_Id FROM borrowers " +
-                        "WHERE Student_Id = @Student_Id";
+                        @"SELECT Borrower_Id,
+                               CONCAT(First_Name, ' ', Last_Name) AS Borrower_Name,
+                               Contact_No
+                        FROM borrowers
+                        WHERE Student_Id = @Student_Id";
 
                     int borrowerID;
+                    string borrowerName;
+                    string phoneNumber;
 
                     using (MySqlCommand cmd = new MySqlCommand(
                         borrowerQuery, conn, transaction))
                     {
                         cmd.Parameters.AddWithValue("@Student_Id", studentID);
 
-                        object result = cmd.ExecuteScalar();
+                        using (MySqlDataReader reader = cmd.ExecuteReader())
+                        {
+                            if (!reader.Read())
+                                throw new Exception("Borrower not found.");
 
-                        if (result == null)
-                            throw new Exception("Borrower not found.");
-
-                        borrowerID = Convert.ToInt32(result);
+                            borrowerID = Convert.ToInt32(reader["Borrower_Id"]);
+                            borrowerName = reader["Borrower_Name"].ToString();
+                            phoneNumber = reader["Contact_No"].ToString();
+                        }
                     }
 
                     // 4. Check available equipment quantity
@@ -396,11 +376,11 @@ namespace Sports_Equipment_Borrowing_Management_System
                     // 5. Insert borrowing transaction
                     string borrowQuery =
                         @"INSERT INTO borrowings
-                (Borrower_Id, Borrow_Date,
-                 Expected_Return_Date, Purpose, Borrowing_Status)
-                VALUES
-                (@BorrowerID, @BorrowDate,
-                 @ReturnDate, @Purpose, 'Borrowed')";
+                          (Borrower_Id, Borrow_Date,
+                           Expected_Return_Date, Purpose, Borrowing_Status)
+                          VALUES
+                          (@BorrowerID, @BorrowDate,
+                           @ReturnDate, @Purpose, 'Borrowed')";
 
                     int borrowingID;
 
@@ -408,12 +388,9 @@ namespace Sports_Equipment_Borrowing_Management_System
                         borrowQuery, conn, transaction))
                     {
                         cmd.Parameters.AddWithValue("@BorrowerID", borrowerID);
-                        cmd.Parameters.AddWithValue("@BorrowDate",
-                            dtpBorrowDate.Value.Date);
-                        cmd.Parameters.AddWithValue("@ReturnDate",
-                            dtpReturnDate.Value.Date);
-                        cmd.Parameters.AddWithValue("@Purpose",
-                            txtPurpose.Text.Trim());
+                        cmd.Parameters.AddWithValue("@BorrowDate", dtpBorrowDate.Value.Date);
+                        cmd.Parameters.AddWithValue("@ReturnDate", dtpReturnDate.Value.Date);
+                        cmd.Parameters.AddWithValue("@Purpose", txtPurpose.Text.Trim());
 
                         cmd.ExecuteNonQuery();
                     }
@@ -427,9 +404,9 @@ namespace Sports_Equipment_Borrowing_Management_System
                     // 6. Insert equipment borrowing details
                     string detailQuery =
                         @"INSERT INTO borrowing_details
-                (Borrowing_Id, equipment_id, Quantity)
-                VALUES
-                (@Borrowing_Id, @Equipment_Id, @Quantity)";
+                          (Borrowing_Id, equipment_id, Quantity)
+                          VALUES
+                          (@Borrowing_Id, @Equipment_Id, @Quantity)";
 
                     using (MySqlCommand cmd = new MySqlCommand(
                         detailQuery, conn, transaction))
@@ -444,9 +421,9 @@ namespace Sports_Equipment_Borrowing_Management_System
                     // 7. Deduct available equipment quantity
                     string updateStockQuery =
                         @"UPDATE equipments
-                  SET Available_Quantity = Available_Quantity - @Quantity
-                  WHERE equipment_id = @Equipment_Id
-                  AND Available_Quantity >= @Quantity";
+                          SET Available_Quantity = Available_Quantity - @Quantity
+                          WHERE equipment_id = @Equipment_Id
+                          AND Available_Quantity >= @Quantity";
 
                     using (MySqlCommand cmd = new MySqlCommand(
                         updateStockQuery, conn, transaction))
@@ -460,6 +437,28 @@ namespace Sports_Equipment_Borrowing_Management_System
 
                     // 8. Save all database changes
                     transaction.Commit();
+                    isCommitted = true;
+
+                    // 9. Send SMS confirmation (under 160 characters)
+                    try
+                    {
+                        string equipmentName = cmbEquipment.Text;
+
+                        string smsMessage =
+                            $"Hi {borrowerName}, borrowing recorded: {equipmentName} (Qty: {quantity}). " +
+                            $"Borrowed: {dtpBorrowDate.Value:MMM dd, yyyy}, Return by: {dtpReturnDate.Value:MMM dd, yyyy}. Thank you!";
+
+                        _gsmCode.SendSms(phoneNumber, smsMessage);
+                    }
+                    catch (Exception smsEx)
+                    {
+                        MessageBox.Show(
+                            "Borrowing was successful, but SMS could not be sent.\n\n" +
+                            smsEx.Message,
+                            "SMS Notification",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Warning);
+                    }
 
                     MessageBox.Show(
                         "Equipment successfully borrowed!",
@@ -467,7 +466,7 @@ namespace Sports_Equipment_Borrowing_Management_System
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Information);
 
-                    // 9. Refresh borrowing records
+                    // 10. Refresh borrowing records
                     LoadBorrowingRecords();
                     LoadEquipment();
 
@@ -479,7 +478,7 @@ namespace Sports_Equipment_Borrowing_Management_System
                 }
                 catch (Exception ex)
                 {
-                    if (transaction != null)
+                    if (transaction != null && !isCommitted)
                         transaction.Rollback();
 
                     MessageBox.Show(
@@ -492,32 +491,29 @@ namespace Sports_Equipment_Borrowing_Management_System
                 {
                     transaction?.Dispose();
                 }
-                
             }
-
-
         }
 
-        public void     LoadBorrowingRecords()
+        public void LoadBorrowingRecords()
         {
             string query = @"
-        SELECT
-            b.Borrowing_Id,
-            br.Student_Id,
-            CONCAT(br.First_Name, ' ', br.Last_Name) AS Borrower_Name,
-            e.Equipment_Name,
-            bd.Quantity,
-            b.Borrow_Date,
-            b.Expected_Return_Date,
-            b.Borrowing_Status
-        FROM borrowings b
-        INNER JOIN borrowers br
-            ON b.Borrower_Id = br.Borrower_Id
-        INNER JOIN borrowing_details bd
-            ON b.Borrowing_ID = bd.Borrowing_ID
-        INNER JOIN equipments e
-            ON bd.equipment_id = e.equipment_id
-        ORDER BY b.Borrowing_ID DESC";
+                SELECT
+                    b.Borrowing_Id,
+                    br.Student_Id,
+                    CONCAT(br.First_Name, ' ', br.Last_Name) AS Borrower_Name,
+                    e.Equipment_Name,
+                    bd.Quantity,
+                    b.Borrow_Date,
+                    b.Expected_Return_Date,
+                    b.Borrowing_Status
+                FROM borrowings b
+                INNER JOIN borrowers br
+                    ON b.Borrower_Id = br.Borrower_Id
+                INNER JOIN borrowing_details bd
+                    ON b.Borrowing_ID = bd.Borrowing_ID
+                INNER JOIN equipments e
+                    ON bd.equipment_id = e.equipment_id
+                ORDER BY b.Borrowing_ID DESC";
 
             using (MySqlConnection conn = Connect_Database.GetConnection())
             using (MySqlCommand cmd = new MySqlCommand(query, conn))
@@ -530,12 +526,11 @@ namespace Sports_Equipment_Borrowing_Management_System
             }
         }
 
-
         private bool ValidateBorrower(string studentID)
         {
             string query = @"SELECT Borrower_Id
-                     FROM borrowers
-                     WHERE Student_Id = @Student_Id";
+                             FROM borrowers
+                             WHERE Student_Id = @Student_Id";
 
             using (MySqlConnection conn = Connect_Database.GetConnection())
             using (MySqlCommand cmd = new MySqlCommand(query, conn))
@@ -555,13 +550,10 @@ namespace Sports_Equipment_Borrowing_Management_System
 
         private void label4_Click(object sender, EventArgs e)
         {
-
         }
-
 
         private void btnBorrowequipments_Click(object sender, EventArgs e)
         {
-
         }
 
         private void btnClear_Click(object sender, EventArgs e)
@@ -581,7 +573,6 @@ namespace Sports_Equipment_Borrowing_Management_System
 
         private void btnUseQR_Click(object sender, EventArgs e)
         {
-            //picCamera.Size = new Size(398, 382);
             btnScanQR.Visible = true;
             btnStopCamera.Visible = true;
             dgvDisplay.Visible = false;
@@ -613,7 +604,6 @@ namespace Sports_Equipment_Borrowing_Management_System
 
         private void cmbEquipment_SelectedIndexChanged(object sender, EventArgs e)
         {
-
             if (cmbEquipment.SelectedValue == null)
                 return;
 
@@ -622,8 +612,8 @@ namespace Sports_Equipment_Borrowing_Management_System
                 return;
 
             string query = @"SELECT Available_Quantity
-                     FROM equipments
-                     WHERE equipment_id = @Equipment_Id";
+                             FROM equipments
+                             WHERE equipment_id = @Equipment_Id";
 
             using (MySqlConnection conn = Connect_Database.GetConnection())
             using (MySqlCommand cmd = new MySqlCommand(query, conn))
@@ -634,11 +624,9 @@ namespace Sports_Equipment_Borrowing_Management_System
 
                 if (result != null && result != DBNull.Value)
                 {
-                    lblAvailable_Quantity.Text =
-                        result.ToString();
+                    lblAvailable_Quantity.Text = result.ToString();
                 }
             }
         }
     }
 }
-
