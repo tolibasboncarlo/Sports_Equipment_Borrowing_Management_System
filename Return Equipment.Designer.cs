@@ -353,6 +353,7 @@
             txtReturnQuantity.Name = "txtReturnQuantity";
             txtReturnQuantity.Size = new Size(236, 34);
             txtReturnQuantity.TabIndex = 52;
+            txtReturnQuantity.KeyPress += txtReturnQuantity_KeyPress;
             // 
             // dgvReturn
             // 

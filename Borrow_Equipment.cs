@@ -628,5 +628,16 @@ namespace Sports_Equipment_Borrowing_Management_System
                 }
             }
         }
+
+        private void txtQuantity_KeyPress(object sender, KeyPressEventArgs e)
+        {
+
+            // Allow only digits and Backspace
+            if (!char.IsDigit(e.KeyChar) && e.KeyChar != (char)Keys.Back)
+            {
+                e.Handled = true;
+            }
+
+        }
     }
 }

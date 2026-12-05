@@ -31,6 +31,7 @@ namespace Sports_Equipment_Borrowing_Management_System
             txtLastName.PlaceholderText = "Enter Last Name";
             txtMiddleName.PlaceholderText = "Enter Middle Name";
             txtSearch.PlaceholderText = "Enter Borrower Id";
+            txtSearchStudentId.PlaceholderText = "Search Student Id";
 
             LoadCourseAndYear();
 
@@ -462,6 +463,43 @@ namespace Sports_Equipment_Borrowing_Management_System
         private void txtContactNo_TextChanged(object sender, EventArgs e)
         {
 
+        }
+
+        private void btnSearchStudentId_Click(object sender, EventArgs e)
+        {
+
+
+            string query = "SELECT * FROM borrowers WHERE Student_Id=@Student_Id";
+            Dictionary<string, object> parameters = new Dictionary<string, object>
+            {
+                { "@Student_Id", txtSearchStudentId.Text}
+            };
+            Borrowers_Class borrowers = Connect_Database.searchAndGetPersonalInfo(query, parameters);
+
+
+            if (borrowers != null)
+            {
+                btnUpdate.Enabled = true;
+                btnClear.Enabled = true;
+                btnUpdate.Visible = true;
+                btnDelete.Visible = true;
+                btnSave.Visible = false;
+                btnClear.Visible = false;
+
+                // Display data in the controls
+                lblID.Text = borrowers.Borrower_Id.ToString();
+                txtStudentId.Text = borrowers.Student_Id.ToString();
+                txtFirstName.Text = borrowers.FirstName;
+                txtMiddleName.Text = borrowers.MiddleName;
+                txtLastName.Text = borrowers.LastName;
+                cmbCourse.Text = borrowers.Course.ToString();
+                cmbYear.Text = borrowers.Year_Level.ToString();
+                txtContactNo.Text = borrowers.Contact_No;
+            }
+            else
+            {
+                MessageBox.Show("No records found.", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
         }
     }
 }

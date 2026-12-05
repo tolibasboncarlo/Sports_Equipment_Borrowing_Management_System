@@ -46,6 +46,8 @@
             panel4 = new Panel();
             btnLogout = new Button();
             panel2 = new Panel();
+            btnSearchStudentId = new Button();
+            txtSearchStudentId = new TextBox();
             lblCourse = new Label();
             cmbCourse = new ComboBox();
             lblYearLvl = new Label();
@@ -315,6 +317,8 @@
             panel2.BackColor = SystemColors.ActiveBorder;
             panel2.BackgroundImage = (Image)resources.GetObject("panel2.BackgroundImage");
             panel2.BackgroundImageLayout = ImageLayout.Stretch;
+            panel2.Controls.Add(btnSearchStudentId);
+            panel2.Controls.Add(txtSearchStudentId);
             panel2.Controls.Add(lblCourse);
             panel2.Controls.Add(cmbCourse);
             panel2.Controls.Add(lblYearLvl);
@@ -344,13 +348,35 @@
             panel2.Size = new Size(984, 670);
             panel2.TabIndex = 10;
             // 
+            // btnSearchStudentId
+            // 
+            btnSearchStudentId.BackColor = Color.FromArgb(120, 177, 238);
+            btnSearchStudentId.FlatAppearance.BorderSize = 0;
+            btnSearchStudentId.FlatStyle = FlatStyle.Flat;
+            btnSearchStudentId.Font = new Font("Segoe UI Semibold", 10.8F, FontStyle.Bold);
+            btnSearchStudentId.Location = new Point(347, 302);
+            btnSearchStudentId.Name = "btnSearchStudentId";
+            btnSearchStudentId.Size = new Size(110, 36);
+            btnSearchStudentId.TabIndex = 29;
+            btnSearchStudentId.Text = "SEARCH";
+            btnSearchStudentId.UseVisualStyleBackColor = false;
+            btnSearchStudentId.Click += btnSearchStudentId_Click;
+            // 
+            // txtSearchStudentId
+            // 
+            txtSearchStudentId.Font = new Font("Segoe UI", 12F);
+            txtSearchStudentId.Location = new Point(44, 303);
+            txtSearchStudentId.Name = "txtSearchStudentId";
+            txtSearchStudentId.Size = new Size(298, 34);
+            txtSearchStudentId.TabIndex = 28;
+            // 
             // lblCourse
             // 
             lblCourse.AutoSize = true;
             lblCourse.BackColor = Color.Transparent;
             lblCourse.Font = new Font("Segoe UI", 12.8F, FontStyle.Bold);
             lblCourse.ForeColor = Color.White;
-            lblCourse.Location = new Point(510, 82);
+            lblCourse.Location = new Point(510, 77);
             lblCourse.Name = "lblCourse";
             lblCourse.Size = new Size(90, 30);
             lblCourse.TabIndex = 27;
@@ -361,7 +387,7 @@
             cmbCourse.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbCourse.Font = new Font("Segoe UI", 12F);
             cmbCourse.FormattingEnabled = true;
-            cmbCourse.Location = new Point(666, 78);
+            cmbCourse.Location = new Point(666, 73);
             cmbCourse.Name = "cmbCourse";
             cmbCourse.Size = new Size(275, 36);
             cmbCourse.TabIndex = 5;
@@ -372,7 +398,7 @@
             lblYearLvl.BackColor = Color.Transparent;
             lblYearLvl.Font = new Font("Segoe UI", 12.8F, FontStyle.Bold);
             lblYearLvl.ForeColor = Color.White;
-            lblYearLvl.Location = new Point(505, 141);
+            lblYearLvl.Location = new Point(505, 135);
             lblYearLvl.Name = "lblYearLvl";
             lblYearLvl.Size = new Size(122, 30);
             lblYearLvl.TabIndex = 26;
@@ -383,7 +409,7 @@
             cmbYear.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbYear.Font = new Font("Segoe UI", 12F);
             cmbYear.FormattingEnabled = true;
-            cmbYear.Location = new Point(666, 139);
+            cmbYear.Location = new Point(666, 133);
             cmbYear.Name = "cmbYear";
             cmbYear.Size = new Size(275, 36);
             cmbYear.TabIndex = 6;
@@ -475,23 +501,24 @@
             // 
             // btnSearch
             // 
+            btnSearch.BackColor = Color.FromArgb(120, 177, 238);
             btnSearch.FlatAppearance.BorderSize = 0;
             btnSearch.FlatStyle = FlatStyle.Flat;
             btnSearch.Font = new Font("Segoe UI Semibold", 10.8F, FontStyle.Bold);
-            btnSearch.Location = new Point(847, 299);
+            btnSearch.Location = new Point(845, 302);
             btnSearch.Name = "btnSearch";
             btnSearch.Size = new Size(110, 36);
             btnSearch.TabIndex = 14;
             btnSearch.Text = "SEARCH";
-            btnSearch.UseVisualStyleBackColor = true;
+            btnSearch.UseVisualStyleBackColor = false;
             btnSearch.Click += btnSearch_Click;
             // 
             // txtSearch
             // 
             txtSearch.Font = new Font("Segoe UI", 12F);
-            txtSearch.Location = new Point(439, 301);
+            txtSearch.Location = new Point(543, 303);
             txtSearch.Name = "txtSearch";
-            txtSearch.Size = new Size(402, 34);
+            txtSearch.Size = new Size(298, 34);
             txtSearch.TabIndex = 13;
             // 
             // btnClear
@@ -683,5 +710,7 @@
         private ComboBox cmbCourse;
         private Label lblYearLvl;
         private Label lblCourse;
+        private Button btnSearchStudentId;
+        private TextBox txtSearchStudentId;
     }
 }

@@ -371,7 +371,7 @@
             btnBack.BackColor = Color.FromArgb(128, 255, 255);
             btnBack.FlatAppearance.BorderSize = 0;
             btnBack.FlatStyle = FlatStyle.Flat;
-            btnBack.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnBack.Font = new Font("Segoe UI Semibold", 10F, FontStyle.Bold);
             btnBack.Location = new Point(820, 611);
             btnBack.Name = "btnBack";
             btnBack.Size = new Size(119, 39);
@@ -397,7 +397,7 @@
             btnUseQR.BackgroundImageLayout = ImageLayout.Zoom;
             btnUseQR.FlatAppearance.BorderSize = 0;
             btnUseQR.FlatStyle = FlatStyle.Flat;
-            btnUseQR.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnUseQR.Font = new Font("Segoe UI Semibold", 10F, FontStyle.Bold);
             btnUseQR.Location = new Point(206, 578);
             btnUseQR.Name = "btnUseQR";
             btnUseQR.Size = new Size(119, 39);
@@ -411,10 +411,10 @@
             btnStopCamera.BackColor = Color.FromArgb(255, 128, 128);
             btnStopCamera.FlatAppearance.BorderSize = 0;
             btnStopCamera.FlatStyle = FlatStyle.Flat;
-            btnStopCamera.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnStopCamera.Location = new Point(712, 507);
+            btnStopCamera.Font = new Font("Segoe UI Semibold", 10F, FontStyle.Bold);
+            btnStopCamera.Location = new Point(720, 512);
             btnStopCamera.Name = "btnStopCamera";
-            btnStopCamera.Size = new Size(112, 43);
+            btnStopCamera.Size = new Size(104, 38);
             btnStopCamera.TabIndex = 22;
             btnStopCamera.Text = "Stop";
             btnStopCamera.UseVisualStyleBackColor = false;
@@ -426,10 +426,10 @@
             btnScanQR.BackColor = Color.FromArgb(128, 128, 255);
             btnScanQR.FlatAppearance.BorderSize = 0;
             btnScanQR.FlatStyle = FlatStyle.Flat;
-            btnScanQR.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnScanQR.Location = new Point(560, 507);
+            btnScanQR.Font = new Font("Segoe UI Semibold", 10F, FontStyle.Bold);
+            btnScanQR.Location = new Point(568, 512);
             btnScanQR.Name = "btnScanQR";
-            btnScanQR.Size = new Size(112, 43);
+            btnScanQR.Size = new Size(104, 38);
             btnScanQR.TabIndex = 21;
             btnScanQR.Text = "Scan QR";
             btnScanQR.UseVisualStyleBackColor = false;
@@ -477,10 +477,10 @@
             btnClear.BackColor = Color.Silver;
             btnClear.FlatAppearance.BorderSize = 0;
             btnClear.FlatStyle = FlatStyle.Flat;
-            btnClear.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnClear.Location = new Point(293, 507);
+            btnClear.Font = new Font("Segoe UI Semibold", 10F, FontStyle.Bold);
+            btnClear.Location = new Point(301, 512);
             btnClear.Name = "btnClear";
-            btnClear.Size = new Size(112, 43);
+            btnClear.Size = new Size(104, 38);
             btnClear.TabIndex = 15;
             btnClear.Text = "CLEAR";
             btnClear.UseVisualStyleBackColor = false;
@@ -501,10 +501,10 @@
             btnBorrow.BackColor = Color.FromArgb(128, 255, 128);
             btnBorrow.FlatAppearance.BorderSize = 0;
             btnBorrow.FlatStyle = FlatStyle.Flat;
-            btnBorrow.Font = new Font("Segoe UI Semibold", 12.2000008F, FontStyle.Bold);
-            btnBorrow.Location = new Point(135, 507);
+            btnBorrow.Font = new Font("Segoe UI Semibold", 10.2000008F, FontStyle.Bold);
+            btnBorrow.Location = new Point(143, 512);
             btnBorrow.Name = "btnBorrow";
-            btnBorrow.Size = new Size(112, 43);
+            btnBorrow.Size = new Size(104, 38);
             btnBorrow.TabIndex = 1;
             btnBorrow.Text = "BORROW";
             btnBorrow.UseVisualStyleBackColor = false;
@@ -553,6 +553,7 @@
             txtQuantity.Name = "txtQuantity";
             txtQuantity.Size = new Size(236, 34);
             txtQuantity.TabIndex = 8;
+            txtQuantity.KeyPress += txtQuantity_KeyPress;
             // 
             // label8
             // 

@@ -475,6 +475,7 @@
             txtTotalQuantity.Name = "txtTotalQuantity";
             txtTotalQuantity.Size = new Size(274, 34);
             txtTotalQuantity.TabIndex = 48;
+            txtTotalQuantity.KeyPress += txtTotalQuantity_KeyPress;
             // 
             // btnDelete
             // 

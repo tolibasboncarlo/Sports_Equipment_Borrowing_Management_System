@@ -98,60 +98,60 @@ namespace Sports_Equipment_Borrowing_Management_System
             }
         }
 
-        private SerialPort gsmPort;
-        private string ReadGsmResponse(string expected, int timeoutMs = 10000)
-        {
-            StringBuilder response = new StringBuilder();
-            Stopwatch stopwatch = Stopwatch.StartNew();
+        //private SerialPort gsmPort;
+        //private string ReadGsmResponse(string expected, int timeoutMs = 10000)
+        //{
+        //    StringBuilder response = new StringBuilder();
+        //    Stopwatch stopwatch = Stopwatch.StartNew();
 
-            while (stopwatch.ElapsedMilliseconds < timeoutMs)
-            {
-                response.Append(gsmPort!.ReadExisting());
+        //    while (stopwatch.ElapsedMilliseconds < timeoutMs)
+        //    {
+        //        response.Append(gsmPort!.ReadExisting());
 
-                string result = response.ToString();
+        //        string result = response.ToString();
 
-                if (result.Contains(expected))
-                {
-                    return result;
-                }
+        //        if (result.Contains(expected))
+        //        {
+        //            return result;
+        //        }
 
-                if (result.Contains("ERROR"))
-                {
-                    throw new Exception("GSM Error: " + result);
-                }
+        //        if (result.Contains("ERROR"))
+        //        {
+        //            throw new Exception("GSM Error: " + result);
+        //        }
 
-                Thread.Sleep(100);
-            }
+        //        Thread.Sleep(100);
+        //    }
 
-            throw new TimeoutException(
-                "GSM did not respond correctly. Response: " + response
-            );
-        }
-        private void SendSMS(string phoneNumber, string message)
-        {
-            if (gsmPort == null || !gsmPort.IsOpen)
-            {
-                throw new Exception("Please connect the GSM module first.");
-            }
+        //    throw new TimeoutException(
+        //        "GSM did not respond correctly. Response: " + response
+        //    );
+        //}
+        //private void SendSMS(string phoneNumber, string message)
+        //{
+        //    if (gsmPort == null || !gsmPort.IsOpen)
+        //    {
+        //        throw new Exception("Please connect the GSM module first.");
+        //    }
 
-            // Set SMS text mode
-            gsmPort.DiscardInBuffer();
-            gsmPort.Write("AT+CMGF=1\r");
+        //    // Set SMS text mode
+        //    gsmPort.DiscardInBuffer();
+        //    gsmPort.Write("AT+CMGF=1\r");
 
-            ReadGsmResponse("OK");
+        //    ReadGsmResponse("OK");
 
-            // Request SMS recipient
-            gsmPort.DiscardInBuffer();
-            gsmPort.Write("AT+CMGS=\"" + phoneNumber + "\"\r");
+        //    // Request SMS recipient
+        //    gsmPort.DiscardInBuffer();
+        //    gsmPort.Write("AT+CMGS=\"" + phoneNumber + "\"\r");
 
-            ReadGsmResponse(">");
+        //    ReadGsmResponse(">");
 
-            // Send message and Ctrl+Z
-            gsmPort.Write(message + char.ConvertFromUtf32(26));
+        //    // Send message and Ctrl+Z
+        //    gsmPort.Write(message + char.ConvertFromUtf32(26));
 
-            // Wait for successful sending response
-            ReadGsmResponse("+CMGS:", 30000);
-        }
+        //    // Wait for successful sending response
+        //    ReadGsmResponse("+CMGS:", 30000);
+        //}
 
         private void Reports_Load(object sender, EventArgs e)
         {
@@ -703,12 +703,3 @@ namespace Sports_Equipment_Borrowing_Management_System
     }
 
 }
-
-
-
-
-
-
-
-
-

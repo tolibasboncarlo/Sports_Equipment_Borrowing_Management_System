@@ -18,7 +18,7 @@ namespace Sports_Equipment_Borrowing_Management_System
             InitializeComponent();
         }
 
-
+        private readonly GSM_Code _gsmCode = new GSM_Code("COM6", 9600);
 
 
         private void button1_Click_1(object sender, EventArgs e)
@@ -274,6 +274,7 @@ namespace Sports_Equipment_Borrowing_Management_System
 
         }
 
+
         private void btnReturn_Click(object sender, EventArgs e)
         {
             // 1. Check if a borrowing record is selected
@@ -283,9 +284,19 @@ namespace Sports_Equipment_Borrowing_Management_System
                 return;
             }
 
-            // 2. Get the selected Detail_ID
+            // 2. Get the selected record
+            DataGridViewRow selectedRow = dgvReturn.SelectedRows[0];
+
             int detailID = Convert.ToInt32(
-                dgvReturn.SelectedRows[0].Cells["Detail_Id"].Value
+                selectedRow.Cells["Detail_Id"].Value
+            );
+
+            string borrowerName = Convert.ToString(
+                selectedRow.Cells["Borrower_Name"].Value
+            );
+
+            string equipmentName = Convert.ToString(
+                selectedRow.Cells["Equipment_Name"].Value
             );
 
             // 3. Validate the return quantity
@@ -296,6 +307,10 @@ namespace Sports_Equipment_Borrowing_Management_System
                 return;
             }
 
+            // Declare borrowingID outside the transaction
+            // so it can be used later for the SMS notification.
+            int borrowingID = 0;
+
             using (MySqlConnection conn = Connect_Database.GetConnection())
             {
                 if (conn.State != ConnectionState.Open)
@@ -305,7 +320,6 @@ namespace Sports_Equipment_Borrowing_Management_System
                 {
                     try
                     {
-                        int borrowingID;
                         int equipmentID;
                         int borrowedQty;
                         int alreadyReturned;
@@ -393,7 +407,6 @@ namespace Sports_Equipment_Borrowing_Management_System
                         END
                     WHERE Borrowing_Id = @Borrowing_Id";
 
-
                         using (MySqlCommand cmd =
                             new MySqlCommand(statusQuery, conn, transaction))
                         {
@@ -434,15 +447,99 @@ namespace Sports_Equipment_Borrowing_Management_System
                 }
             }
 
-            // 10. Clear the return quantity
+            // 10. Send SMS notification AFTER successful database commit
+            try
+            {
+                string phoneNumber = "";
+
+                using (MySqlConnection smsConn = Connect_Database.GetConnection())
+                {
+                    if (smsConn.State != ConnectionState.Open)
+                        smsConn.Open();
+
+                    string phoneQuery = @"
+                SELECT br.Contact_No
+                FROM borrowings b
+                INNER JOIN borrowers br
+                    ON b.Borrower_Id = br.Borrower_Id
+                WHERE b.Borrowing_Id = @Borrowing_Id
+                LIMIT 1";
+
+                    using (MySqlCommand smsCmd =
+                        new MySqlCommand(phoneQuery, smsConn))
+                    {
+                        smsCmd.Parameters.AddWithValue("@Borrowing_Id", borrowingID);
+
+                        object result = smsCmd.ExecuteScalar();
+
+                        if (result != null && result != DBNull.Value)
+                            phoneNumber = Convert.ToString(result);
+                    }
+                }
+
+                if (string.IsNullOrWhiteSpace(phoneNumber))
+                {
+                    MessageBox.Show(
+                        "Return successful, but the borrower's phone number was not found.",
+                        "SMS Notification",
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Warning
+                    );
+                }
+                else
+                {
+                    string smsMessage =
+                        "Hello " + borrowerName + "! " +
+                        "Your equipment return has been successfully recorded. " +
+                        "Equipment: " + equipmentName + ". " +
+                        "Quantity Returned: " + returnQty + ". " +
+                        "Return Date: " + DateTime.Now.ToString("MMMM dd, yyyy") + ". " +
+                        "Thank you!";
+
+                    try
+                    {
+                        _gsmCode.SendSms(phoneNumber, smsMessage);
+
+                        MessageBox.Show(
+                            "SMS return notification sent successfully!",
+                            "SMS Notification",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Information
+                        );
+                    }
+                    catch (Exception smsEx)
+                    {
+                        MessageBox.Show(
+                            "Equipment was successfully returned, but SMS could not be sent.\n\n" +
+                            "GSM Error: " + smsEx.Message,
+                            "SMS Notification",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Warning
+                        );
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    "Equipment was successfully returned, but the SMS notification could not be processed.\n\n" +
+                    ex.Message,
+                    "SMS Notification",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
+            }
+
+            // 11. Clear the return quantity
             txtReturnQuantity.Clear();
 
-            // 11. Refresh the DataGridView
+            // 12. Refresh the DataGridView
             LoadBorrowingRecords();
 
-            // Clear the selected record labels
+            // 13. Clear the selected record labels
             ClearForms();
         }
+
 
         private void button2_Click(object sender, EventArgs e)
         {
@@ -457,6 +554,14 @@ namespace Sports_Equipment_Borrowing_Management_System
             lblBorrowedReturn.Text = "";
             lblRemainingQuantity.Text = "";
 
+        }
+
+        private void txtReturnQuantity_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (!char.IsDigit(e.KeyChar) && e.KeyChar != (char)Keys.Back)
+            {
+                e.Handled = true;
+            }
         }
     }
 

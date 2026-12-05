@@ -604,6 +604,14 @@ namespace Sports_Equipment_Borrowing_Management_System
 
             ClearFormExceptID();
         }
+
+        private void txtTotalQuantity_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (!char.IsDigit(e.KeyChar) && e.KeyChar != (char)Keys.Back)
+            {
+                e.Handled = true;
+            }
+        }
     }
 }
 
